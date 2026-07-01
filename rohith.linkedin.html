@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rohith Srujan , LinkedIn Rebuild Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0B0F1A;
+  --ink2: #1E2535;
+  --blue: #1A4FD6;
+  --blue-mid: #2563EB;
+  --blue-light: #3B82F6;
+  --blue-pale: #EFF6FF;
+  --blue-pale2: #DBEAFE;
+  --slate: #64748B;
+  --slate-light: #94A3B8;
+  --rule: #E2E8F0;
+  --bg: #F8FAFD;
+  --white: #FFFFFF;
+  --red-bg: #FEF2F2;
+  --red: #991B1B;
+  --red-mid: #DC2626;
+  --green-bg: #F0FDF4;
+  --green: #166534;
+  --green-mid: #16A34A;
+  --amber-bg: #FFFBEB;
+  --amber: #92400E;
+  --amber-mid: #D97706;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--sans); background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.65; }
+.container { max-width: 900px; margin: 0 auto; padding: 0 40px 100px; }
+
+.cover { background: var(--ink); color: white; padding: 72px 64px 56px; position: relative; overflow: hidden; min-height: 320px; }
+.cover::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 80% 50%, rgba(37,99,235,0.22) 0%, transparent 65%), radial-gradient(ellipse at 15% 80%, rgba(26,79,214,0.12) 0%, transparent 50%); pointer-events: none; }
+.cover-inner { position: relative; z-index: 1; }
+.cover-kicker { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; color: var(--blue-light); text-transform: uppercase; margin-bottom: 18px; }
+.cover-name { font-family: var(--serif); font-size: 52px; line-height: 1.06; color: white; margin-bottom: 16px; }
+.cover-positioning { font-size: 16px; color: rgba(255,255,255,0.58); font-weight: 300; line-height: 1.7; margin-bottom: 40px; max-width: 620px; }
+.cover-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 52px; }
+.chip { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: rgba(255,255,255,0.82); padding: 5px 16px; border-radius: 100px; font-size: 11.5px; font-weight: 500; }
+.chip.primary { background: var(--blue-mid); border-color: var(--blue-mid); color: white; }
+.cover-meta { font-size: 11px; color: rgba(255,255,255,0.3); letter-spacing: 0.04em; }
+
+.section { padding: 64px 0 0; }
+.section-num { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: var(--blue-mid); text-transform: uppercase; margin-bottom: 6px; }
+.section-title { font-family: var(--serif); font-size: 32px; color: var(--ink); margin-bottom: 8px; }
+.section-lede { font-size: 14px; color: var(--slate); max-width: 640px; }
+.rule { height: 1px; background: var(--rule); margin: 20px 0 28px; }
+
+.card { background: var(--white); border: 1px solid var(--rule); border-radius: 8px; padding: 22px 26px; margin-bottom: 16px; }
+.card-accent { border-left: 3px solid var(--blue-mid); }
+.card-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.card-sub { font-size: 12px; color: var(--slate); margin-bottom: 12px; }
+.card-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 8px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+
+.copy-block { background: var(--blue-pale); border-left: 3px solid var(--blue-mid); border-radius: 0 6px 6px 0; padding: 18px 22px; font-size: 13px; line-height: 1.75; white-space: pre-wrap; margin-bottom: 12px; color: var(--ink2); }
+.copy-label { font-size: 9.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 8px; }
+
+.callout { border-radius: 8px; padding: 14px 18px; margin-bottom: 14px; font-size: 13px; line-height: 1.65; }
+.callout.green { background: var(--green-bg); border-left: 3px solid var(--green-mid); color: var(--green); }
+.callout.amber { background: var(--amber-bg); border-left: 3px solid var(--amber-mid); color: var(--amber); }
+.callout.red { background: var(--red-bg); border-left: 3px solid var(--red-mid); color: var(--red); }
+.callout.blue { background: var(--blue-pale); border-left: 3px solid var(--blue-mid); color: var(--ink2); }
+
+.score-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.score-label { font-size: 13px; color: var(--ink2); flex: 1; }
+.score-bar-wrap { width: 120px; height: 6px; background: var(--rule); border-radius: 3px; overflow: hidden; }
+.score-bar { height: 100%; border-radius: 3px; }
+.score-bad { background: var(--red-mid); }
+.score-mid { background: var(--amber-mid); }
+.score-ok { background: var(--blue-mid); }
+.score-val { font-size: 13px; font-weight: 600; width: 40px; text-align: right; }
+
+.col-head { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); margin-bottom: 14px; }
+.mini-list { list-style: none; }
+.mini-list li { font-size: 12.5px; line-height: 1.5; color: var(--ink2); padding: 6px 0 6px 16px; position: relative; border-bottom: 1px solid var(--rule); }
+.mini-list li:last-child { border-bottom: none; }
+.mini-list.bad li::before { content: ''; position: absolute; left: 0; top: 12px; width: 6px; height: 6px; border-radius: 50%; background: var(--red-mid); }
+.mini-list.good li::before { content: ''; position: absolute; left: 0; top: 12px; width: 6px; height: 6px; border-radius: 50%; background: var(--green-mid); }
+
+.skill-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.skill-pill { padding: 5px 14px; border-radius: 100px; font-size: 12px; font-weight: 500; }
+.skill-pill.top { background: var(--blue-mid); color: white; font-size: 13px; padding: 7px 18px; }
+.skill-pill.regular { background: var(--blue-pale2); color: var(--blue); border: 1px solid var(--blue-pale); }
+.skill-group-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--slate); margin: 16px 0 10px; }
+
+.post-carousel { position: relative; }
+.post-slide { display: none; }
+.post-slide.active { display: block; }
+.post-card { background: white; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; margin-bottom: 16px; }
+.post-header { background: var(--bg); padding: 14px 20px; border-bottom: 1px solid var(--rule); display: flex; align-items: center; gap: 12px; }
+.post-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--blue-mid); color: white; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.post-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+.post-tagline { font-size: 11.5px; color: var(--slate); margin-top: 1px; }
+.post-day-pill { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue-mid); background: var(--blue-pale2); border-radius: 100px; padding: 4px 12px; margin-left: auto; white-space: nowrap; }
+.post-body { padding: 20px 22px; font-size: 13px; line-height: 1.85; color: var(--ink2); white-space: pre-wrap; }
+.post-footer { padding: 12px 20px; border-top: 1px solid var(--rule); display: flex; justify-content: flex-end; background: var(--bg); }
+.copy-btn { font-size: 11.5px; font-weight: 600; color: var(--blue-mid); background: white; border: 1px solid var(--blue-pale); border-radius: 6px; padding: 6px 14px; cursor: pointer; letter-spacing: 0.02em; transition: background 0.15s; }
+.copy-btn:hover { background: var(--blue-pale2); }
+.copy-btn.copied { color: var(--green); border-color: var(--green-mid); background: var(--green-bg); }
+.post-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+.post-nav-btn { font-size: 12px; font-weight: 600; color: var(--blue-mid); background: white; border: 1px solid var(--rule); border-radius: 6px; padding: 7px 18px; cursor: pointer; transition: background 0.15s; }
+.post-nav-btn:hover { background: var(--blue-pale); }
+.post-nav-btn:disabled { color: var(--slate-light); border-color: var(--rule); cursor: not-allowed; background: white; }
+.post-dots { display: flex; gap: 6px; align-items: center; }
+.post-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--rule); transition: background 0.2s; }
+.post-dot.active { background: var(--blue-mid); }
+
+.company-card { background: white; border: 1px solid var(--rule); border-radius: 8px; padding: 20px 24px; margin-bottom: 14px; }
+.company-name { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+.company-type { font-size: 12px; color: var(--slate); margin-bottom: 12px; }
+.company-roles { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.company-role-tag { background: var(--blue-pale2); color: var(--blue); border-radius: 4px; padding: 3px 10px; font-size: 11.5px; font-weight: 500; }
+.company-find { font-size: 12px; color: var(--slate); }
+
+.checklist-group { margin-bottom: 24px; }
+.checklist-group-label { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 12px; }
+.checklist-item { display: flex; align-items: flex-start; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 13px; color: var(--ink2); line-height: 1.55; }
+.checklist-item:last-child { border-bottom: none; }
+.check-box { width: 17px; height: 17px; border: 2px solid var(--rule); border-radius: 4px; flex-shrink: 0; margin-top: 1px; }
+
+ul.play-list { padding-left: 20px; margin: 10px 0; }
+ul.play-list li { font-size: 13px; line-height: 1.65; margin-bottom: 6px; color: var(--ink2); }
+.tools-line { font-size: 12px; color: var(--slate); font-style: italic; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule); }
+
+.headline-before { background: var(--red-bg); border: 1px solid #FECACA; border-radius: 8px; padding: 14px 18px; font-size: 13px; color: var(--red); margin-bottom: 6px; }
+.headline-after { background: var(--green-bg); border: 1px solid #BBF7D0; border-radius: 8px; padding: 14px 18px; font-size: 13px; color: var(--green); margin-bottom: 6px; font-weight: 600; }
+
+.note { font-size: 12.5px; color: var(--slate); margin-top: 8px; }
+.lang-level { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 8px; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-inner">
+    <div class="cover-kicker">LinkedIn Rebuild Playbook</div>
+    <div class="cover-name">Rohith Srujan</div>
+    <div class="cover-positioning">One of the few early-career QC candidates in Sydney who has both run the analytical bench and worked the GMP production floor, backed by a UNSW biomedical engineering master's and current TGA-accredited manufacturing experience.</div>
+    <div class="cover-chips">
+      <span class="chip primary">QC Analyst</span>
+      <span class="chip">QA Associate</span>
+      <span class="chip">Analytical Chemist</span>
+      <span class="chip">Validation</span>
+      <span class="chip">Full Work Rights (3 yrs)</span>
+      <span class="chip">Sydney, NSW</span>
+    </div>
+    <div class="cover-meta">Prepared July 2026 · Confidential · Ark Abroad</div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- SECTION 01 -->
+<div class="section">
+  <div class="section-num">Section 01</div>
+  <div class="section-title">Where You Are Right Now</div>
+  <div class="rule"></div>
+  <div class="three-col">
+    <div class="card">
+      <div class="col-head">Profile Score</div>
+      <div class="score-row"><div class="score-label">Headline</div><div class="score-bar-wrap"><div class="score-bar score-bad" style="width:20%"></div></div><div class="score-val">2/10</div></div>
+      <div class="score-row"><div class="score-label">About</div><div class="score-bar-wrap"><div class="score-bar score-bad" style="width:10%"></div></div><div class="score-val">1/10</div></div>
+      <div class="score-row"><div class="score-label">Experience</div><div class="score-bar-wrap"><div class="score-bar score-mid" style="width:50%"></div></div><div class="score-val">5/10</div></div>
+      <div class="score-row"><div class="score-label">Skills</div><div class="score-bar-wrap"><div class="score-bar score-bad" style="width:30%"></div></div><div class="score-val">3/10</div></div>
+      <div class="score-row"><div class="score-label">Consistency</div><div class="score-bar-wrap"><div class="score-bar score-mid" style="width:40%"></div></div><div class="score-val">4/10</div></div>
+    </div>
+    <div class="card">
+      <div class="col-head">What Is Costing You Interviews</div>
+      <ul class="mini-list bad">
+        <li>Headline says engineer, not QC analyst</li>
+        <li>No About section to read</li>
+        <li>QC role buried in one long paragraph</li>
+        <li>Only three skills, one misspelled</li>
+        <li>Barista role showing as current</li>
+        <li>Resume and profile dates do not match</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="col-head">What Is Working</div>
+      <ul class="mini-list good">
+        <li>Real HPLC, UPLC and GC lab experience</li>
+        <li>Current Australian GMP manufacturing role</li>
+        <li>UNSW biomedical engineering master's</li>
+        <li>Full three-year work rights</li>
+        <li>Quantified wins already documented</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout blue">The experience is strong. The profile hides it behind a generic headline and no story.</div>
+</div>
+
+<!-- SECTION 02 -->
+<div class="section">
+  <div class="section-num">Section 02</div>
+  <div class="section-title">Profile Foundations</div>
+  <div class="rule"></div>
+  <div class="two-col">
+    <div class="card card-accent">
+      <div class="card-label">Photo</div>
+      <ul class="play-list">
+        <li>Plain light background, face fills the frame from the shoulders up.</li>
+        <li>Business casual, natural light, looking at the camera.</li>
+        <li>Square crop, at least 800x800px, no filters.</li>
+      </ul>
+    </div>
+    <div class="card card-accent">
+      <div class="card-label">Banner (Canva, 1584x396px)</div>
+      <div class="card-sub">Dark background, white text, one clean line. Paste this exactly:</div>
+      <div class="copy-block">Rohith Srujan
+Pharmaceutical Quality Control and GMP
+HPLC · Method Validation · ALCOA+ · Sydney</div>
+    </div>
+    <div class="card card-accent">
+      <div class="card-label">Custom URL</div>
+      <div class="card-sub">Current: linkedin.com/in/rohith-srujan-a90720172</div>
+      <div class="copy-block">Change to: linkedin.com/in/rohith-srujan-qc</div>
+      <div class="note">Edit under the profile pane, top right, "Edit public profile & URL". If taken, add a number.</div>
+    </div>
+    <div class="card card-accent">
+      <div class="card-label">Open to Work</div>
+      <ul class="play-list">
+        <li>Set to Recruiters only, not the green banner.</li>
+        <li>Titles: QC Analyst, QA Associate, Analytical Chemist, Validation Engineer, Process Engineer, Laboratory Technician.</li>
+        <li>Location: Sydney, NSW. On-site and Hybrid.</li>
+        <li>Start date: immediately available.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 03 -->
+<div class="section">
+  <div class="section-num">Section 03</div>
+  <div class="section-title">Headline</div>
+  <div class="rule"></div>
+  <div class="headline-before">Now: "Biotechnology engineer" , generic, and it does not contain a single term a QC recruiter searches for.</div>
+  <div class="copy-label">Primary , paste into LinkedIn</div>
+  <div class="copy-block">QC Analyst | Pharmaceutical GMP Quality | HPLC, UPLC, Method Validation | M.Biomedical Eng (UNSW) | Sydney | Full Work Rights</div>
+  <div class="note">Leads with the exact title recruiters filter for, then the tools, the credential, and your work rights. Every term here is searchable.</div>
+  <div class="copy-label" style="margin-top:20px">Alternate , leads with the differentiator</div>
+  <div class="copy-block">Pharma QC across the lab and the GMP floor | HPLC, CAPA, ALCOA+ | UNSW Biomedical Eng | Sydney | Open to QC & QA roles</div>
+  <div class="note">Use this one if you want the dual lab-and-floor angle doing the work up front instead of a job title.</div>
+</div>
+
+<!-- SECTION 04 -->
+<div class="section">
+  <div class="section-num">Section 04</div>
+  <div class="section-title">About Section</div>
+  <div class="rule"></div>
+  <div class="copy-label">Paste into LinkedIn , About</div>
+  <div class="copy-block">Most QC analysts never see what happens to a batch once it leaves the lab. I have now stood on both sides of that line.
+
+At Biocon Biologicals I ran analytical testing on raw materials, in-process samples and finished biopharmaceutical products using HPLC, UPLC, GC and UV-Vis. When a result came back out of specification, I was the one investigating why, tracing it to the real root cause, and closing it out through CAPA. That work cut our CAPA closure times by around 20 percent, and I authored more than ten SOPs along the way.
+
+I now work in a TGA-accredited GMP facility in Sydney, on the production floor. Completing batch records, running in-process checks and reporting deviations from the manufacturing side has shown me where quality actually breaks, which is rarely at the instrument. My Master of Biomedical Engineering at UNSW sits underneath all of it.
+
+What I bring:
+
+Analytical testing across HPLC, UPLC, GC and UV-Vis, with the documentation discipline a GMP audit demands.
+
+A habit of chasing the real root cause rather than the convenient one.
+
+Perspective from both the QC lab and the production floor, so I understand the full pharmaceutical product lifecycle.
+
+Open to QC Analyst, QA Associate, Analytical Chemist and Validation roles across Sydney.
+rohithsrujan05@gmail.com | 0468 425 819</div>
+  <div class="callout green">Under 220 words. Opens with an observation only you can make, then proof, then what you bring. No buzzwords, no bullet symbols, nothing an auditor would roll their eyes at.</div>
+</div>
+
+<!-- SECTION 05 -->
+<div class="section">
+  <div class="section-num">Section 05</div>
+  <div class="section-title">Experience</div>
+  <div class="rule"></div>
+
+  <div class="card">
+    <div class="card-title">Production Operator, GMP Pharmaceutical Manufacturing</div>
+    <div class="card-sub">GMP Pharmaceuticals, Girraween NSW · May 2026 to Present</div>
+    <div class="card-sub" style="margin-bottom:14px">GMP Pharmaceuticals is a TGA-accredited compounding facility making medicines for hospitals and healthcare providers across Australia.</div>
+    <ul class="play-list">
+      <li>Operate production machinery to TGA GMP standards, completing accurate batch records under cGMP.</li>
+      <li>Run in-process quality checks on finished product and flag non-conformances to the QA team.</li>
+      <li>Follow validated SOPs and maintain equipment, hygiene and line clearance in a regulated environment.</li>
+      <li>Work with the production team daily to hit targets without dropping quality or safety.</li>
+    </ul>
+    <div class="tools-line">cGMP, batch record completion, in-process checks, deviation reporting, TGA compliance</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Quality Control Associate</div>
+    <div class="card-sub">Biocon Biologicals, Bangalore, India · Oct 2022 to Nov 2023</div>
+    <div class="card-sub" style="margin-bottom:14px">Biocon Biologicals is one of India's largest biosimilars manufacturers, making large-molecule biologics under cGMP.</div>
+    <ul class="play-list">
+      <li>Tested raw materials, in-process and finished products on HPLC, UPLC, GC and UV-Vis in a cGMP cleanroom.</li>
+      <li>Ran method validation studies covering accuracy, precision, linearity, specificity and robustness.</li>
+      <li>Investigated OOS results and managed deviations and CAPAs to closure in TrackWise, cutting closure times by around 20 percent.</li>
+      <li>Authored ten-plus SOPs and reviewed batch records to ALCOA+ standards for cross-functional and audit teams.</li>
+    </ul>
+    <div class="tools-line">HPLC, UPLC, GC, UV-Vis, Empower, TrackWise QMS, LIMS, ALCOA+, method validation, CAPA</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Customer Service and Front Desk</div>
+    <div class="card-sub">Flip Out, Gladesville, Sydney NSW · Nov 2024 to Apr 2025</div>
+    <div class="card-sub" style="margin-bottom:12px">A part-time role that covered income while studying at UNSW.</div>
+    <ul class="play-list">
+      <li>Managed front desk, phone enquiries and customer service in a fast-paced venue.</li>
+      <li>Built the communication and team skills that carry into any regulated workplace.</li>
+    </ul>
+    <div class="callout amber" style="margin-top:12px">Retitled from "Barista" to the function you performed. Fix the end date on LinkedIn, it currently shows as your current job. Keep it, but let the QC roles sit above it.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Student Intern, Analytical Testing</div>
+    <div class="card-sub">ALS, Bangalore, India · Sep 2021</div>
+    <div class="card-sub" style="margin-bottom:12px">ALS runs ISO-accredited food and pharmaceutical testing laboratories.</div>
+    <ul class="play-list">
+      <li>Performed sample preparation and analytical testing including HPLC and GC-MS.</li>
+      <li>Learned heavy-metal and pesticide testing and laboratory safety in a commercial lab.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SECTION 06 -->
+<div class="section">
+  <div class="section-num">Section 06</div>
+  <div class="section-title">Education and Certifications</div>
+  <div class="rule"></div>
+  <div class="card">
+    <div class="card-title">Master of Biomedical Engineering</div>
+    <div class="card-sub">University of New South Wales (UNSW), Sydney, NSW · 2024 to 2025</div>
+    <div style="font-size:13px;color:var(--ink2);line-height:1.6">Covered drug delivery, biomaterials and pharmaceutical research, including drug-release modelling in COMSOL and enzyme encapsulation for cancer therapy. It gives your QC work the science-and-formulation depth most bench analysts do not have.</div>
+    <div class="callout amber" style="margin-top:12px">Your profile shows the start date only. Add the completion year so recruiters can see the degree is finished.</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Bachelor of Biotechnology Engineering</div>
+    <div class="card-sub">Acharya Institute of Technology, Bangalore, India · 2017 to 2022</div>
+    <div style="font-size:13px;color:var(--ink2);line-height:1.6">Research across microbiology, biochemistry, analytical chemistry and bioprocess, with a KSCST-funded project presented at the EYUVA BIRAC national innovation forum.</div>
+    <div class="callout amber" style="margin-top:12px">LinkedIn shows this as 2018 to 2025, which conflicts with your resume. Correct it to the real dates so nothing looks inconsistent to a recruiter.</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Certification</div>
+    <div style="font-size:13px;color:var(--ink2);line-height:1.6">Foundations of Pharmaceutical Quality Assurance and GMP. Keep this listed. It reads well next to the QC role and reinforces the regulatory side.</div>
+  </div>
+</div>
+
+<!-- SECTION 07 -->
+<div class="section">
+  <div class="section-num">Section 07</div>
+  <div class="section-title">Skills</div>
+  <div class="rule"></div>
+  <div class="skill-group-label">Pin these five, in this order</div>
+  <div class="skill-pills">
+    <span class="skill-pill top">Quality Control (QC)</span>
+    <span class="skill-pill top">HPLC</span>
+    <span class="skill-pill top">Good Manufacturing Practice (GMP)</span>
+    <span class="skill-pill top">Analytical Method Validation</span>
+    <span class="skill-pill top">CAPA</span>
+  </div>
+  <div class="skill-group-label">Technical</div>
+  <div class="skill-pills">
+    <span class="skill-pill regular">UPLC</span>
+    <span class="skill-pill regular">Gas Chromatography (GC)</span>
+    <span class="skill-pill regular">UV-Vis Spectroscopy</span>
+    <span class="skill-pill regular">Empower CDS</span>
+    <span class="skill-pill regular">LIMS</span>
+    <span class="skill-pill regular">TrackWise QMS</span>
+    <span class="skill-pill regular">Equipment Calibration</span>
+    <span class="skill-pill regular">Sample Preparation</span>
+  </div>
+  <div class="skill-group-label">Domain</div>
+  <div class="skill-pills">
+    <span class="skill-pill regular">cGMP</span>
+    <span class="skill-pill regular">ALCOA+ Data Integrity</span>
+    <span class="skill-pill regular">Batch Record Review</span>
+    <span class="skill-pill regular">OOS Investigation</span>
+    <span class="skill-pill regular">Deviation Management</span>
+    <span class="skill-pill regular">Cleanroom Operations</span>
+  </div>
+  <div class="skill-group-label">Methodology</div>
+  <div class="skill-pills">
+    <span class="skill-pill regular">Root Cause Analysis</span>
+    <span class="skill-pill regular">SOP Authoring</span>
+    <span class="skill-pill regular">Change Control</span>
+    <span class="skill-pill regular">Continuous Improvement</span>
+  </div>
+
+  <div class="skill-group-label" style="margin-top:24px">Languages</div>
+  <div class="three-col">
+    <div class="card">
+      <div class="card-title">English</div>
+      <div class="lang-level">Professional</div>
+      <div style="font-size:12.5px;color:var(--ink2)">The working language for every QC and QA role you are targeting in Australia.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Hindi</div>
+      <div class="lang-level">Native</div>
+      <div style="font-size:12.5px;color:var(--ink2)">Useful across the India-linked pharma and CRO networks that supply the Australian market.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Telugu</div>
+      <div class="lang-level">Native</div>
+      <div style="font-size:12.5px;color:var(--ink2)">Signals your South Indian base, home to much of the world's generic drug manufacturing.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 08 -->
+<div class="section">
+  <div class="section-num">Section 08</div>
+  <div class="section-title">Featured and Content</div>
+  <div class="rule"></div>
+  <div class="skill-group-label">Featured , three pins</div>
+  <div class="card">
+    <ul class="play-list">
+      <li>Pin 1: your first post below, once it is live.</li>
+      <li>Pin 2: your UNSW Master of Biomedical Engineering, named as the completed degree.</li>
+      <li>Pin 3: the COMSOL drug-delivery modelling project from your master's, as a short write-up or slide.</li>
+    </ul>
+  </div>
+
+  <div class="skill-group-label" style="margin-top:24px">Content , three posts over ten days</div>
+  <div class="post-carousel">
+    <div class="post-slides">
+
+      <div class="post-slide active">
+        <div class="post-card">
+          <div class="post-header">
+            <div class="post-avatar">RS</div>
+            <div>
+              <div class="post-name">Rohith Srujan</div>
+              <div class="post-tagline">QC Analyst | Pharmaceutical GMP Quality | Sydney</div>
+            </div>
+            <div class="post-day-pill">Day 1</div>
+          </div>
+          <div class="post-body">An out of specification result almost never starts in the lab.
+
+In QC, the failed result lands on your bench and everyone looks at the analyst first. Re-test. Re-inject. Question the method.
+
+Most of the time, the real cause sits upstream. A sampling step. A line in a batch record filled in fast. A deviation nobody flagged.
+
+I now work on the production floor, and I see the other half of that story. The record that looks complete on paper gets filled in by someone moving under pressure.
+
+Quality does not fail at the HPLC. It fails at the handoffs.
+
+Where do you see it break most, the lab or the floor?</div>
+          <div class="post-footer">
+            <button class="copy-btn">Copy post</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-slide">
+        <div class="post-card">
+          <div class="post-header">
+            <div class="post-avatar">RS</div>
+            <div>
+              <div class="post-name">Rohith Srujan</div>
+              <div class="post-tagline">QC Analyst | Pharmaceutical GMP Quality | Sydney</div>
+            </div>
+            <div class="post-day-pill">Day 5</div>
+          </div>
+          <div class="post-body">Two years ago I was running HPLC on biologics. This year I started over on a night shift, operating machines.
+
+Moving countries does that. My QC experience did not turn into a job title on day one, so I took the floor role. Nights, seven to seven.
+
+Here is what I did not expect. The floor taught me more about quality than another year in the lab would have.
+
+I now know what a deviation feels like before it becomes a form. I know why an operator skips a step when the line is behind.
+
+The lab taught me to test the product. The floor taught me to see the risk before it reaches the test.
+
+What did a job you did not plan for end up teaching you?</div>
+          <div class="post-footer">
+            <button class="copy-btn">Copy post</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-slide">
+        <div class="post-card">
+          <div class="post-header">
+            <div class="post-avatar">RS</div>
+            <div>
+              <div class="post-name">Rohith Srujan</div>
+              <div class="post-tagline">QC Analyst | Pharmaceutical GMP Quality | Sydney</div>
+            </div>
+            <div class="post-day-pill">Day 10</div>
+          </div>
+          <div class="post-body">Since September 2025, every medicine made in Australia is held to the updated PIC/S GMP guide.
+
+The bar for data integrity and validation keeps climbing. ALCOA+ is not a poster on the wall anymore. It is the first thing an auditor opens your records to check.
+
+At the same time, the TGA keeps granting new manufacturing licences across the country. More sites. Tighter rules. Not enough people who understand both the analytical side and the floor.
+
+That gap is where I have spent the last three years. Testing product in a regulated lab, and now making it under TGA GMP.
+
+If your quality team is feeling that gap, I would be glad to talk.
+
+What is the hardest quality role you are trying to fill right now?</div>
+          <div class="post-footer">
+            <button class="copy-btn">Copy post</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="post-nav">
+      <button class="post-nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>Previous</button>
+      <div class="post-dots">
+        <div class="post-dot active" id="dot-0"></div>
+        <div class="post-dot" id="dot-1"></div>
+        <div class="post-dot" id="dot-2"></div>
+      </div>
+      <button class="post-nav-btn" id="nextBtn" onclick="changeSlide(1)">Next</button>
+    </div>
+  </div>
+  <div class="callout blue" style="margin-top:16px">After these three, keep it simple. Post twice a week. Comment on industry posts every day. That is the whole maintenance plan.</div>
+</div>
+
+<!-- SECTION 09 -->
+<div class="section">
+  <div class="section-num">Section 09</div>
+  <div class="section-title">Who to Find and What to Say</div>
+  <div class="rule"></div>
+  <div class="copy-label">Connection note , under 300 characters</div>
+  <div class="copy-block">Hi [Name], I am a QC analyst in Sydney with HPLC and GMP experience at Biocon, now on the floor at a TGA-accredited site while I move into a full QC role. I follow your team's work in Australian pharma and would like to connect.</div>
+
+  <div class="copy-label" style="margin-top:20px">LinkedIn search string</div>
+  <div class="copy-block">("Quality Control" OR "QC Analyst" OR "QA Manager" OR "Laboratory Manager") AND (pharmaceutical OR biotech) AND (Sydney OR NSW)</div>
+
+  <div class="skill-group-label" style="margin-top:24px">Eight companies to target</div>
+
+  <div class="two-col">
+    <div class="company-card">
+      <div class="company-name">Aspen Pharmacare Australia</div>
+      <div class="company-type">Pharmaceutical manufacturer, St Leonards, Sydney</div>
+      <div class="company-roles"><span class="company-role-tag">QC Analyst</span><span class="company-role-tag">QA Associate</span></div>
+      <div class="company-find">Find: QC Manager, QA Manager, Talent Acquisition (life sciences)</div>
+    </div>
+    <div class="company-card">
+      <div class="company-name">iNova Pharmaceuticals</div>
+      <div class="company-type">Consumer health and pharma, Chatswood, Sydney</div>
+      <div class="company-roles"><span class="company-role-tag">QC Analyst</span><span class="company-role-tag">Analytical Chemist</span></div>
+      <div class="company-find">Find: Quality Manager, Laboratory Lead, HR Business Partner</div>
+    </div>
+    <div class="company-card">
+      <div class="company-name">GMP Pharmaceuticals</div>
+      <div class="company-type">Your current employer, Girraween, Sydney</div>
+      <div class="company-roles"><span class="company-role-tag">Internal QC move</span></div>
+      <div class="company-find">Find: your QA Manager and the QC Laboratory Supervisor on site</div>
+    </div>
+    <div class="company-card">
+      <div class="company-name">Sun Pharma ANZ</div>
+      <div class="company-type">Generics manufacturer, NSW operations</div>
+      <div class="company-roles"><span class="company-role-tag">QC Analyst</span><span class="company-role-tag">Validation</span></div>
+      <div class="company-find">Find: QC Team Lead, Validation Manager, Recruiter</div>
+    </div>
+    <div class="company-card">
+      <div class="company-name">Arrotex Pharmaceuticals</div>
+      <div class="company-type">Australia's largest generics company</div>
+      <div class="company-roles"><span class="company-role-tag">QC Analyst</span><span class="company-role-tag">QA Associate</span></div>
+      <div class="company-find">Find: Quality Manager, Analytical Lab Manager, Talent Acquisition</div>
+    </div>
+    <div class="company-card">
+      <div class="company-name">CSL (Seqirus)</div>
+      <div class="company-type">Vaccines and biologics, national</div>
+      <div class="company-roles"><span class="company-role-tag">QC Analyst</span><span class="company-role-tag">Biologics QC</span></div>
+      <div class="company-find">Find: QC Manager (biologics), Early Careers, Recruiter</div>
+    </div>
+    <div class="company-card">
+      <div class="company-name">i-Pharm Consulting</div>
+      <div class="company-type">Specialist pharma and life sciences recruiter, AU</div>
+      <div class="company-roles"><span class="company-role-tag">QC roles</span><span class="company-role-tag">QA roles</span></div>
+      <div class="company-find">Find: consultants recruiting QC and QA in NSW</div>
+    </div>
+    <div class="company-card">
+      <div class="company-name">Proclinical / Kode</div>
+      <div class="company-type">Life sciences recruitment agencies</div>
+      <div class="company-roles"><span class="company-role-tag">QC Analyst</span><span class="company-role-tag">Laboratory</span></div>
+      <div class="company-find">Find: pharma and biotech recruiters covering Sydney</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 10 -->
+<div class="section">
+  <div class="section-num">Section 10</div>
+  <div class="section-title">In Order. Don't Jump Ahead.</div>
+  <div class="rule"></div>
+
+  <div class="checklist-group">
+    <div class="checklist-group-label">Day 1 , Foundations</div>
+    <div class="checklist-item"><div class="check-box"></div><div>Upload the new photo and Canva banner.</div></div>
+    <div class="checklist-item"><div class="check-box"></div><div>Change your custom URL.</div></div>
+    <div class="checklist-item"><div class="check-box"></div><div>Set Open to Work to recruiters only with the six titles.</div></div>
+    <div class="checklist-item"><div class="check-box"></div><div>Fix the Flip Out end date and the two education date errors.</div></div>
+  </div>
+
+  <div class="checklist-group">
+    <div class="checklist-group-label">Day 1 , Copy</div>
+    <div class="checklist-item"><div class="check-box"></div><div>Paste in the primary headline.</div></div>
+    <div class="checklist-item"><div class="check-box"></div><div>Paste in the About section.</div></div>
+    <div class="checklist-item"><div class="check-box"></div><div>Rewrite the Biocon and GMP experience bullets.</div></div>
+    <div class="checklist-item"><div class="check-box"></div><div>Add and pin the five priority skills.</div></div>
+  </div>
+
+  <div class="checklist-group">
+    <div class="checklist-group-label">Day 1 , Content</div>
+    <div class="checklist-item"><div class="check-box"></div><div>Publish Post 1.</div></div>
+    <div class="checklist-item"><div class="check-box"></div><div>Pin it to Featured.</div></div>
+  </div>
+
+  <div class="checklist-group">
+    <div class="checklist-group-label">Day 3 , Outreach</div>
+    <div class="checklist-item"><div class="check-box"></div><div>Send ten connection notes using the template and search string.</div></div>
+    <div class="checklist-item"><div class="check-box"></div><div>Message two life sciences recruiters directly.</div></div>
+  </div>
+
+  <div class="checklist-group">
+    <div class="checklist-group-label">Day 5 and Day 10</div>
+    <div class="checklist-item"><div class="check-box"></div><div>Publish Post 2 on Day 5.</div></div>
+    <div class="checklist-item"><div class="check-box"></div><div>Publish Post 3 on Day 10.</div></div>
+    <div class="checklist-item"><div class="check-box"></div><div>Comment on QC and GMP posts daily throughout.</div></div>
+  </div>
+
+  <div class="callout blue">Done properly, this profile stops reading as a biotech graduate looking for anything and starts reading as a QC analyst who already works under TGA GMP. In a Sydney market this tight, that shift is what gets you shortlisted instead of skipped. Expect traction in weeks, not days, and keep the outreach steady.</div>
+
+  <div class="skill-group-label" style="margin-top:24px">Recommendations to request</div>
+  <div class="two-col">
+    <div class="card card-accent">
+      <div class="card-label">Priority 1</div>
+      <div class="card-sub">Your QC supervisor or lead from Biocon Biologicals</div>
+      <div class="copy-block">Hi [Name], I am applying for QC roles in Sydney and a few words from you on my analytical and CAPA work at Biocon would carry real weight. Could you write a short recommendation about how I handled OOS investigations and method validation? Happy to remind you of specifics.</div>
+    </div>
+    <div class="card card-accent">
+      <div class="card-label">Priority 2</div>
+      <div class="card-sub">A UNSW project supervisor or your current GMP Pharmaceuticals team lead</div>
+      <div class="copy-block">Hi [Name], I am building out my LinkedIn for QC roles and would value a short recommendation on my work with you. Even two or three lines on how I approach lab work and documentation would help a lot. Thank you.</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll('.post-slide');
+const dots = document.querySelectorAll('.post-dot');
+const total = slides.length;
+
+function changeSlide(dir) {
+  slides[current].classList.remove('active');
+  dots[current].classList.remove('active');
+  current = Math.max(0, Math.min(total - 1, current + dir));
+  slides[current].classList.add('active');
+  dots[current].classList.add('active');
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === total - 1;
+}
+
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const body = btn.closest('.post-card').querySelector('.post-body');
+    navigator.clipboard.writeText(body.innerText).then(() => {
+      btn.textContent = 'Copied';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copy post'; btn.classList.remove('copied'); }, 2000);
+    });
+  });
+});
+</script>
+
+</body>
+</html>
